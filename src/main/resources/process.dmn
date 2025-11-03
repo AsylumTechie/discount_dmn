@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/"
+             xmlns:dmndi="https://www.omg.org/spec/DMN/20191111/DMNDI/"
+             xmlns:dc="http://www.omg.org/spec/DMN/20180521/DC/"
+             xmlns:di="http://www.omg.org/spec/DMN/20180521/DI/"
+             xmlns:camunda="http://camunda.org/schema/1.0/dmn"
+             id="definitions_1"
+             name="DecisionDefinition"
+             namespace="http://camunda.org/schema/1.0/dmn">
+
+  <decision id="discount_decision" name="Discount Decision" camunda:historyTimeToLive="180">
+    <decisionTable id="decisionTable_1" hitPolicy="FIRST">
+
+      <input id="input_customerType" label="Customer Type">
+              <inputExpression id="expr_customerType" typeRef="string">
+                <text>customerType</text>
+              </inputExpression>
+            </input>
+
+      <input id="input_purchaseAmount" label="Purchase Amount">
+              <inputExpression id="expr_purchaseAmount" typeRef="number">
+                <text>purchaseAmount</text>
+              </inputExpression>
+            </input>
+
+      <input id="input_loyaltyLevel" label="Loyalty Level">
+              <inputExpression id="expr_loyaltyLevel" typeRef="string">
+                <text>loyaltyLevel</text>
+              </inputExpression>
+            </input>
+
+             <input id="input_purchaseFrequency" label="Purchase Frequency">
+                    <inputExpression id="expr_purchaseFrequency" typeRef="number">
+                      <text>purchaseFrequency</text>
+                    </inputExpression>
+                  </input>
+
+                  <input id="input_season" label="Season">
+                          <inputExpression id="expr_season" typeRef="string">
+                            <text>season</text>
+                          </inputExpression>
+                        </input>
+
+                              <input id="input_couponUsed" label="Coupon Used">
+                                <inputExpression id="expr_couponUsed" typeRef="boolean">
+                                  <text>couponUsed</text>
+                                </inputExpression>
+                              </input>
+
+      <output id="output_discount" label="Discount" name="discount" typeRef="number" />
+
+<rule id="r1">
+        <inputEntry id="r1_c1"><text>"NEW"</text></inputEntry>
+        <inputEntry id="r1_c2"><text>&lt; 1000</text></inputEntry>
+        <inputEntry id="r1_c3"><text>"Bronze"</text></inputEntry>
+        <inputEntry id="r1_c4"><text>&lt; 5</text></inputEntry>
+        <inputEntry id="r1_c5"><text>"Normal"</text></inputEntry>
+        <inputEntry id="r1_c6"><text>false</text></inputEntry>
+        <outputEntry id="r1_out"><text>5</text></outputEntry>
+      </rule>
+
+      <rule id="r2">
+        <inputEntry id="r2_c1"><text>"REGULAR"</text></inputEntry>
+        <inputEntry id="r2_c2"><text>&gt;= 1000</text></inputEntry>
+        <inputEntry id="r2_c3"><text>"Silver"</text></inputEntry>
+        <inputEntry id="r2_c4"><text>&gt;= 5</text></inputEntry>
+        <inputEntry id="r2_c5"><text>"Festival"</text></inputEntry>
+        <inputEntry id="r2_c6"><text>true</text></inputEntry>
+        <outputEntry id="r2_out"><text>20</text></outputEntry>
+      </rule>
+
+      <rule id="r3">
+        <inputEntry id="r3_c1"><text>"PREMIUM"</text></inputEntry>
+        <inputEntry id="r3_c2"><text></text></inputEntry>
+        <inputEntry id="r3_c3"><text>"Gold"</text></inputEntry>
+        <inputEntry id="r3_c4"><text>&gt;= 10</text></inputEntry>
+        <inputEntry id="r3_c5"><text>"Festival"</text></inputEntry>
+        <inputEntry id="r3_c6"><text>true</text></inputEntry>
+        <outputEntry id="r3_out"><text>30</text></outputEntry>
+      </rule>
+
+      <rule id="r_default">
+        <inputEntry id="r4_c1"><text></text></inputEntry>
+        <inputEntry id="r4_c2"><text></text></inputEntry>
+        <inputEntry id="r4_c3"><text></text></inputEntry>
+        <inputEntry id="r4_c4"><text></text></inputEntry>
+        <inputEntry id="r4_c5"><text></text></inputEntry>
+        <inputEntry id="r4_c6"><text></text></inputEntry>
+        <outputEntry id="r4_out"><text>0</text></outputEntry>
+      </rule>
+
+    </decisionTable>
+  </decision>
+</definitions>
